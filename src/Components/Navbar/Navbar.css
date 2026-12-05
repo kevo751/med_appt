@@ -1,32 +1,116 @@
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f8f9;
+/* =========================================
+   THEME VARIABLES
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --app-bg: #f4f8f9;
+  --surface: #ffffff;
+  --surface-secondary: #f4f8f9;
+  --surface-hover: #eaf3fa;
+
+  --text-primary: #17343f;
+  --text-secondary: #607780;
+
+  --border-color: #d5e0e6;
+
+  --accent: #0a7f80;
+  --accent-hover: #075f60;
+  --accent-soft: #eaf3fa;
+
+  --navbar-bg: #ffffff;
+  --dropdown-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --app-bg: #101a20;
+  --surface: #192830;
+  --surface-secondary: #22343e;
+  --surface-hover: #29434d;
+
+  --text-primary: #e7f0f2;
+  --text-secondary: #a4b8bf;
+
+  --border-color: #354a53;
+
+  --accent: #36b7b4;
+  --accent-hover: #279b99;
+  --accent-soft: #24464a;
+
+  --navbar-bg: #192830;
+  --dropdown-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+html {
+  min-height: 100%;
+  background: var(--app-bg);
+}
+
+body {
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: var(--app-bg);
+  color: var(--text-primary);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
 
 .navbar {
   position: sticky;
   top: 0;
+  z-index: 1000;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
+
+  min-height: 72px;
   padding: 0 40px;
-  background-color: #ffffff;
-  border-bottom: 1px solid #d5e0e6;
+
+  background-color: var(--navbar-bg);
+  border-bottom: 1px solid var(--border-color);
+
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 }
+
+/* LOGO */
 
 .logo {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #0a7f80;
+  color: var(--accent);
   text-decoration: none;
 }
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
 
 .nav-links {
   display: flex;
@@ -36,40 +120,179 @@ body {
 
 .nav-links a {
   padding: 8px 14px;
-  color: #17343f;
+
+  color: var(--text-primary);
   font-weight: 500;
   text-decoration: none;
+
   border-radius: 8px;
-  transition: background 0.2s, color 0.2s;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  background-color: #eaf3fa;
-  color: #0a7f80;
+.nav-links > a:hover,
+.nav-links > a.active {
+  background-color: var(--surface-hover);
+  color: var(--accent);
 }
 
-.nav-links a.login-btn {
-  background-color: #0a7f80;
+/* LOGIN AND LOGOUT BUTTONS */
+
+.nav-links a.login-btn,
+.nav-links button.login-btn {
+  background-color: var(--accent);
   color: #ffffff;
   padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
 }
 
-.nav-links a.login-btn:hover {
-  background-color: #075f60;
+.nav-links a.login-btn:hover,
+.nav-links button.login-btn:hover {
+  background-color: var(--accent-hover);
 }
+
+/* =========================================
+   USER MENU
+========================================= */
+
+.user-menu-container {
+  position: relative;
+}
+
+.welcome-user {
+  color: var(--text-primary);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: 35px;
+  right: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 160px;
+
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  box-shadow: var(--dropdown-shadow);
+  overflow: hidden;
+  z-index: 1001;
+}
+
+.user-dropdown a {
+  display: block;
+  padding: 12px 15px !important;
+
+  color: var(--text-primary) !important;
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.user-dropdown a:hover {
+  background: var(--surface-hover) !important;
+  color: var(--accent) !important;
+}
+
+/* =========================================
+   LIGHT / DARK MODE TOGGLE
+========================================= */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 9px 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.theme-toggle-label {
+  white-space: nowrap;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
 
 @media (max-width: 600px) {
   .navbar {
     flex-direction: column;
     height: auto;
     padding: 12px;
-    gap: 10px;
+    gap: 12px;
   }
 
   .nav-links {
     flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
+  }
+
+  .nav-links a {
+    padding: 7px 10px;
+    font-size: 0.9rem;
+  }
+
+  .theme-toggle {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .user-dropdown {
+    right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
   }
 }
